@@ -5,9 +5,9 @@ using System.Text;
 using System.Threading.Tasks;
 using System.IO;
 
-namespace Lab10
+namespace MusicSorter
 {
-    class MP3Tag
+    class Mp3Tag
     {
         public string Name;
         public string   Size;

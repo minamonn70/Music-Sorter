@@ -5,24 +5,24 @@ using System.Text;
 using System.Threading.Tasks;
 using System.IO;
 
-namespace Lab10
+namespace MusicSorter
 {
-    class MP3Reader
+    class Mp3Reader
     {
         string fileName;
         FileStream stream;
         const int SIZE = 128;
         byte[] tagData;
-        public MP3Reader(string name)
+        public Mp3Reader(string name)
         {
             tagData = new byte[SIZE];
             this.fileName = name;
             this.stream = new FileStream(this.fileName, FileMode.Open);
         }
        
-        public MP3Tag getTag()
+        public Mp3Tag getTag()
         {
-            MP3Tag tag = new MP3Tag();
+            Mp3Tag tag = new Mp3Tag();
 
             stream.Seek(stream.Length - 128, SeekOrigin.Begin);
             stream.Read(tagData, 0, SIZE);

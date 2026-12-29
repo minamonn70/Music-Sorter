@@ -5,25 +5,28 @@ using System.Text;
 using System.Threading.Tasks;
 using System.IO;
 
-namespace Lab10
+namespace MusicSorter
 {
     
-    class Sort_Class
+    class MusicSorter
     {
         
-        List<MP3Tag> FirstList;
+        List<Mp3Tag> FirstList;
      
-        MP3Reader Reader;
-        MP3Tag Tag;
+        Mp3Reader Reader;
+        Mp3Tag Tag;
         
         string[] file =new string[] { };
         string[] Folders = new string[] { };
         
-        public Sort_Class (string Path) {
+        private readonly string outputPath;
 
-                 file = Directory.GetFiles(Path);
+        public MusicSorter(string path) {
+
+                 file = Directory.GetFiles(path, "*.mp3", SearchOption.TopDirectoryOnly);
+                 outputPath = Path.Combine(path, "Sorted Music");
            
-            FirstList = new List<MP3Tag>();
+            FirstList = new List<Mp3Tag>();
                  GetFilesInfo();
         } 
 
@@ -33,7 +36,7 @@ namespace Lab10
             {
 
                 FileInfo x = new FileInfo(i);   
-                Reader = new MP3Reader(i);
+                Reader = new Mp3Reader(i);
                 Tag = Reader.getTag();
                 Tag.Name = x.Name;
                 Tag.Size = x.Length.ToString("#,#");
@@ -54,7 +57,7 @@ namespace Lab10
         private void Choice()
         {
             string FolderName="";
-            string path = @"C:\Users\hp\Desktop\MuSic-SoRteR\MuSic SoRteR\Lab10\Sorted Music File\";
+            string path = outputPath + @"\";
             Console.WriteLine();
             Console.WriteLine();
             Console.WriteLine("Copy Range Of Files press 1 \n Another Sort press 2 \n  Copy All Files press 3\n");
@@ -157,14 +160,13 @@ namespace Lab10
             foreach (var i in file)
             {
                
-                Reader = new MP3Reader(i);
+                Reader = new Mp3Reader(i);
                 Reader.RemoveComment();
             }
-          //  file = Directory.GetFiles(@"E:\Projects\MuSic SoRteR\Lab10\Sorted");
-            
         }
         private bool FolderExist(string path,string FolderName)
         {
+            Directory.CreateDirectory(path);
             Folders = Directory.GetDirectories(path);
             for (int i = 0; i < Folders.Length; i++)
             {
@@ -185,33 +187,11 @@ namespace Lab10
             FirstList = FirstList.OrderBy(x => x.Size).ToList();
             FirstList.Reverse();
 
-            //Array.ForEach(Directory.GetFiles(@"E:\Projects\MuSic SoRteR\Lab10\Sorted\"), File.Delete);
-
-
             show(0, FirstList.Count);
             Choice();
         }
 
   
-        //private void Name_Object_Matcher(int FirstNumber, int SecondNumber)
-        //{
-         
-        //    for (int i = FirstNumber; i < SecondNumber; i++)
-        //    {
-        //        for (int k = 0; k < file.Length; k++)
-        //        {
-        //            FileInfo x = new FileInfo(file[k]);
-        //            if (FirstList[i].Name == x.Name)
-        //            {
-        //                Reader = new MP3Reader(file[k]);
-        //                Reader.WriteCommentsOrder(SecondNumber - i);
-        //                break;
-        //            }
-        //        }
-              
-        //    }
-        //}
-
         private void WriteComment(int FirstNumber, int SecondNumber)
         {
           
@@ -221,7 +201,7 @@ namespace Lab10
                  //   FileInfo x = new FileInfo(Find_Path(FirstList[i]));
                   
                     
-                        Reader = new MP3Reader(Find_Path(FirstList[i]));
+                        Reader = new Mp3Reader(Find_Path(FirstList[i]));
                        // Console.WriteLine(Find_Path(FirstList[i]));
                         Reader.WriteCommentsOrder(SecondNumber - i);
                        
@@ -229,7 +209,7 @@ namespace Lab10
             }
            // Console.ReadLine();
         }
-        private string Find_Path(MP3Tag mp3)
+        private string Find_Path(Mp3Tag mp3)
         {
             int found=0;
             
@@ -272,15 +252,6 @@ namespace Lab10
         
 
             Console.WriteLine("Copy Is Finished ");
-            //foreach (var i in mp3)
-            //{
-
-            //    string path = Find_Path(i);
-            //    string destFile = @"E:\Projects\MuSic SoRteR\Lab10\Sorted\" + i.Name;
-            //    //Console.WriteLine(path);
-            //    File.Copy(path, destFile, true);
-
-            //}
             Console.ReadLine();
         }
 
